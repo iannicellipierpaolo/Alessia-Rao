@@ -261,23 +261,25 @@ h2 {
 .hero-portrait {
   position: absolute;
   left: 0;
-  top: 0;
+  top: 16px;
   width: 54%;
-  height: 100%;
+  height: calc(100% - 16px);
   object-fit: cover;
-  object-position: 50% 25%;
+  object-position: center top;
   filter: grayscale(1);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 85%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to right, #000 0%, #000 85%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to right, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 10px);
+  mask-image:
+    linear-gradient(to right, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 10px);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 .hero-copy {
   position: relative;
   margin-left: 53%;
+  container-type: inline-size;
   padding: 7% 4.5% 5% 0;
   z-index: 2;
 }
@@ -288,13 +290,13 @@ h2 {
 .hero-copy h1 {
   color: var(--forest);
   font-size: clamp(95px, 7vw, 138px);
+  font-size: min(clamp(95px, 7vw, 138px), 16.8cqw);
   line-height: 0.96;
 }
 .hero-copy h1 > span {
   display: block;
 }
 .hero-copy h1 .hero-pre {
-  font-size: 0.68em;
   margin-bottom: 12px;
 }
 .hero-copy > p {
@@ -341,14 +343,12 @@ h2 {
   background: var(--paper);
   transition:
     transform 0.3s var(--ease),
-    box-shadow 0.3s;
+    box-shadow 0.3s,
+    background-color 0.22s,
+    color 0.22s;
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-.path-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 35px #171c1912;
 }
 .path-card > img {
   width: 100%;
@@ -390,12 +390,17 @@ h2 {
   border-radius: 50%;
   color: var(--ink);
 }
-.path-card--green {
-  background: var(--forest);
-  color: white;
-}
-.path-card--green .round-arrow {
-  background: white;
+@media (hover: hover) {
+  .path-card:hover {
+    background: var(--forest);
+    color: white;
+    transform: translateY(-7px);
+    box-shadow: 0 12px 35px #171c1912;
+  }
+
+  .path-card:hover .round-arrow {
+    background: white;
+  }
 }
 .section-bottom {
   display: flex;
@@ -582,6 +587,9 @@ h2 {
   object-fit: cover;
   border-radius: 32px;
   transition: opacity 0.2s;
+}
+.faq-photo img[data-photo="biografia"] {
+  object-position: center top;
 }
 .faq-photo figcaption {
   font-size: 15px;
@@ -895,7 +903,7 @@ html.motion-ready [data-reveal].is-visible {
     padding-top: 13%;
   }
   .hero-copy h1 {
-    font-size: 88px;
+    font-size: min(88px, 16.8cqw);
   }
   .hero-copy > p {
     font-size: 20px;
@@ -1106,9 +1114,9 @@ html.motion-ready [data-reveal].is-visible {
     height: 51%;
     top: auto;
     bottom: 0;
-    object-position: 50% 18%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 15%);
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6px);
+    mask-image: linear-gradient(to bottom, transparent, #000 6px);
   }
   .hero-copy {
     margin: 0;
@@ -1124,7 +1132,6 @@ html.motion-ready [data-reveal].is-visible {
     letter-spacing: -0.065em;
   }
   .hero-copy h1 .hero-pre {
-    font-size: 0.64em;
     margin-bottom: 10px;
   }
   .hero-copy > p {
@@ -1655,13 +1662,14 @@ section[data-section] {
     order: 2;
     min-height: 290px;
     height: clamp(290px, 44svh, 510px);
-    margin-top: 20px;
+    margin-top: 28px;
   }
   .hero-copy {
     order: 1;
   }
   .hero-copy h1 {
     font-size: clamp(48px, 16.5vw, 65px);
+    font-size: min(clamp(48px, 16.5vw, 65px), 16.8cqw);
   }
 }
 

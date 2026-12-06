@@ -74,6 +74,7 @@
         .map((size) => `assets/img/${q.image}-${size}.webp ${size}w`)
         .join(", ");
       qImage.src = `assets/img/${q.image}-${width}.webp`;
+      qImage.dataset.photo = q.image;
       qImage.alt = imageAlts[q.image];
       qCaption.textContent = captions[q.image];
       qImage.style.opacity = "1";
